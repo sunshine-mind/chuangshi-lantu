@@ -1,0 +1,17 @@
+# 个人创作存档（含真实对话与蓝图，切勿上传）
+创世蓝图-*.json
+创世蓝图-*.log
+
+# 本地副本与临时文件
+index - 副本.html
+*- 副本*.html
+*.tmp
+
+# 内部资料与旧版
+旧版存档/
+testcase/
+.vendor/
+
+# 系统文件
+.DS_Store
+Thumbs.db
