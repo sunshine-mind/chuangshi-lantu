@@ -4,6 +4,8 @@
 
 **一个 HTML 文件，双击就能用**：无需安装、无需服务器、无需构建。对话与蓝图存在你自己的浏览器里，API Key 也只存本地。
 
+**不想下载？直接打开在线版 →** https://sunshine-mind.github.io/chuangshi-lantu/
+
 ---
 
 ## 为什么做这个
@@ -23,7 +25,7 @@
 5. 聊得差不多了，点 **生成蓝图**（或直接说「整理吧」）
 6. 点 **复制全文** 带走
 
-> 想在手机或另一台设备上用？把本仓库部署到 GitHub Pages（Settings → Pages → Source 选 `main` 分支根目录），即可用网址打开同一份 `index.html`。
+> 想在手机或另一台设备上用？直接打开上面的在线版链接；也可以部署到你自己的 GitHub Pages（Settings → Pages → Source 选 `main` 分支根目录）。
 
 ### 内置的三家服务商
 
@@ -119,6 +121,7 @@ chuangshi-lantu/
 ├── index.html      # 全部代码（单文件应用）
 ├── README.md       # 本文件
 ├── LICENSE         # MIT 许可证
+├── .nojekyll       # 让 GitHub Pages 直接发布静态文件（跳过 Jekyll）
 └── .gitignore      # 排除个人创作存档与本地副本
 ```
 
