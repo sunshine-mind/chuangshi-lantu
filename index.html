@@ -381,7 +381,7 @@
     </div>
     <div class="form-row" id="row-name" hidden>
       <label class="form-label" for="set-name">配置名称</label>
-      <input class="form-input" id="set-name" placeholder="如：MiMo、本地 Ollama、公司代理">
+      <input class="form-input" id="set-name" placeholder="如：本地 Ollama、公司代理">
     </div>
     <div class="form-row">
       <label class="form-label" for="set-baseurl">API 地址（Base URL）</label>
@@ -690,12 +690,6 @@ const PROVIDERS = {
     baseUrl: "https://api.siliconflow.cn/v1",
     models: ["deepseek-ai/DeepSeek-V3.2"],
     hint: "新用户认证可领 16 元通用代金券；模型名可改成平台上其他模型（如 Qwen）",
-  },
-  mimo: {
-    name: "小米 MiMo",
-    baseUrl: "https://api.xiaomimimo.com/v1",
-    models: ["mimo-v2.6-flash"],
-    hint: "邀请码注册双方各得 ¥10 体验金（40 天有效）",
   },
   deepseek: {
     name: "DeepSeek 官方",
@@ -1065,7 +1059,6 @@ function activeConfig() {
 /* ==================== 新手指南 ==================== */
 const GUIDE_PRESETS = {
   siliconflow: { label: "硅基流动 · DeepSeek-V3.2", provider: "siliconflow", baseUrl: "https://api.siliconflow.cn/v1", model: "deepseek-ai/DeepSeek-V3.2" },
-  mimo: { label: "小米 MiMo · mimo-v2.6-flash", provider: "mimo", baseUrl: "https://api.xiaomimimo.com/v1", model: "mimo-v2.6-flash" },
   /*moonshot: { label: "Kimi · kimi-k2.6", provider: "moonshot", baseUrl: "https://api.moonshot.cn/v1", model: "kimi-k2.6" },*/
   deepseek: { label: "DeepSeek 官方 · deepseek-flash", provider: "deepseek", baseUrl: "https://api.deepseek.com/v1", model: "deepseek-flash" },
 };
@@ -1081,7 +1074,7 @@ function renderGuide() {
   const html = [
     '<h4>一、三步开始（约 3 分钟）</h4>',
     '<ol>',
-    '<li><b>领免费额度</b>：下面两家任选一家注册，都有免费额，够跑几次蓝图。</li>',
+    '<li><b>领免费额度</b>：先用下面的硅基流动，注册完成实名认证即领代金券，够跑几次蓝图。</li>',
     '<li><b>一键填入</b>：点对应卡片的「一键填入」，地址和模型会自动填好。</li>',
     '<li><b>粘贴 Key</b>：把页面上以 <code>sk-</code> 开头的 API Key 粘进去，先点「测试连接」，看到「✅ 连接成功」后再点「保存」。</li>',
     '</ol>',
@@ -1094,12 +1087,6 @@ function renderGuide() {
       ['API Key', '以 <code>sk-</code> 开头（注册后到「API 密钥」页创建）'],
       ['领额度', '注册并完成实名认证，获 16 元全平台通用代金券，可调 DeepSeek / Qwen 等模型<br>推荐链接：<a href="https://cloud.siliconflow.cn/i/V3cQ3owg" target="_blank" rel="noreferrer">cloud.siliconflow.cn/i/V3cQ3owg</a><br>邀请码：<code>V3cQ3owg</code>'],
     ]),
-    card('mimo', '免费 ¥10', '', [
-      ['API 地址', '<code>https://api.xiaomimimo.com/v1</code>'],
-      ['模型', '<code>mimo-v2.6-flash</code>'],
-      ['API Key', '以 <code>sk-</code> 开头（MiMo 开放平台创建）'],
-      ['领额度', '用邀请码注册：双方各得 ¥10 API 体验金 + 首单 9 折（体验金 40 天有效）<br>注册链接：<a href="https://platform.xiaomimimo.com?ref=NSHFXD" target="_blank" rel="noreferrer">platform.xiaomimimo.com?ref=NSHFXD</a><br>邀请码：<code>NSHFXD</code>'],
-    ]),
     /*card('moonshot', '免费 15 元', '', [
       ['API 地址', '<code>https://api.moonshot.cn/v1</code>'],
       ['模型', '<code>kimi-k2.6</code>'],
@@ -1110,18 +1097,16 @@ function renderGuide() {
     card('deepseek', '付费', 'paid', [
       ['API 地址', '<code>https://api.deepseek.com/v1</code>'],
       ['模型', '<code>deepseek-flash</code>'],
-      ['说明', '官方直连、稳定；需先充值。体验阶段建议先用上面两家免费额度。'],
+      ['说明', '官方直连、稳定；需先充值。体验阶段建议先用上面硅基流动的免费额度。'],
     ]),
     '<h4>四、推荐模型怎么看（社区观点，非官方承诺）</h4>',
     '<table class="guide-table"><tr><th>模型</th><th>在哪用</th><th>OC 创作适配（社区观点）</th><th>上下文 / 费率</th></tr>',
     '<tr><td>DeepSeek-V3.2</td><td>硅基流动</td><td>中文叙事与角色心理描写口碑好，常被称作性价比之选；整理长篇设定稳，适合日常聊 OC</td><td>费率（硅基流动官网 2026-10）：输入 ¥4 / 输出 ¥6 / 缓存命中 ¥0.40，均按每百万 tokens 计；上下文见官网模型页</td></tr>',
    /* '<tr><td>kimi-k2.6</td><td>Kimi 官方</td><td>长上下文见长，适合一次性塞入大量世界观设定；支持思考/非思考模式</td><td>上下文 256k（官网模型列表）；费率见官网定价页</td></tr>',*/
-    '<tr><td>mimo-v2.6-flash</td><td>小米 MiMo</td><td>速度快、便宜，适合日常追问与头脑风暴</td><td>上下文与费率以官网为准</td></tr>',
     '<tr><td>deepseek-flash</td><td>DeepSeek 官方</td><td>官方直连、稳定，需付费</td><td>上下文与费率以官网为准</td></tr>',
     '</table>',
     '<p class="guide-note">以上费率来自官网公开页面（硅基流动价格页实抓）或使用体验整理，不是官方评测；价格、上下文、免费额度均可能调整，以下单/控制台显示为准：',
     '<a href="https://cloud.siliconflow.cn" target="_blank" rel="noreferrer">硅基流动</a> · ',
-    '<a href="https://platform.xiaomimimo.com" target="_blank" rel="noreferrer">MiMo</a> · ',
     /*'<a href="https://platform.kimi.com" target="_blank" rel="noreferrer">Kimi</a> · ',*/
     '<a href="https://platform.deepseek.com" target="_blank" rel="noreferrer">DeepSeek</a></p>',
     '<h4>五、成本与额度（重要）</h4>',
@@ -1130,7 +1115,7 @@ function renderGuide() {
     '<li><b>为什么不是几分钱</b>：每轮对话都会把历史一起发给模型，聊得越久单轮越贵（缓存命中价是正常输入的 1/10，可显著降本）。所以建议一个 OC 聊得差不多就生成并开新对话。</li>',
     '<li><b>用量显示</b>：输入框下方会显示累计 token 消耗与缓存命中率（命中 tokens / 输入 tokens；每次请求完成后更新，服务商未返回用量时不统计）。</li>',
     '<li><b>余额提醒</b>：本工具无法读取你账户的余额（各平台接口不同、权限也各异），请定期到服务商控制台查看，避免欠费。</li>',
-    '<li><b>免费额度有效期</b>：多数有期限（如 MiMo 体验金 40 天、代金券 90 天），过期后调用会失败，换成别家或充值即可。</li>',
+    '<li><b>免费额度有效期</b>：硅基流动通用代金券活动有效期至 2026 年 12 月 31 日，代金券自发放之日起 180 天内有效，逾期自动失效。</li>',
     '</ul>',
   ].join('');
   $("#guide-content").innerHTML = html;
@@ -1699,7 +1684,6 @@ function buildProviderOptions(selectedKey) {
   const customs = state.settings.customProviders || [];
   const opts = [
     `<option value="siliconflow">硅基流动（新用户 16 元代金券）</option>`,
-    `<option value="mimo">小米 MiMo（邀请双方各得 ¥10）</option>`,
    /* `<option value="moonshot">Kimi 官方（新用户 15 元代金券）</option>`,*/
     `<option value="deepseek">DeepSeek 官方（需付费）</option>`,
   ];
